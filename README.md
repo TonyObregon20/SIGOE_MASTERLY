@@ -17,6 +17,19 @@ La recuperación inicial de administrador está desactivada por defecto. Si nece
 
 Para habilitar el envío, solicita al equipo la configuración por un canal privado y agrega `EMAIL_USER` y `EMAIL_PASSWORD` al `.env` que usa el backend. `EMAIL_FROM` es opcional. El servicio usa Gmail. Ejecuta `npm ci` desde la raíz para instalar Nodemailer y reinicia el backend después de configurar el correo.
 
+## Docker
+
+El `Dockerfile` de la raíz compila el frontend y el backend como una sola aplicación. El contenedor sirve la interfaz y la API desde el mismo origen; MongoDB Atlas sigue siendo un servicio externo.
+
+Para probarlo localmente, crea un `.env` privado en la raíz y configura las variables requeridas. Luego ejecuta:
+
+```sh
+docker build -t masterly .
+docker run --rm -p 3000:3000 --env-file .env -e PORT=3000 masterly
+```
+
+En Render, selecciona este repositorio y la rama a desplegar; usa el `Dockerfile` de la raíz y configura las variables privadas en el panel del servicio. La aplicación escucha el valor de `PORT` que entrega la plataforma. El endpoint de comprobación es `/api/health`. No publiques archivos `.env` ni incluyas sus valores en la imagen.
+
 ## Antes de publicar
 
 ```sh
